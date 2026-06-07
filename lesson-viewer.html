@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Viewer | Smart Start Manufacturing</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { background: var(--color-bg); }
+    .lv-topbar { height: 64px; background: var(--color-white); border-bottom: 1px solid var(--color-border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top:0; z-index: 100; box-shadow: var(--shadow-sm);}
+    .lv-back { color: var(--color-text-mid); text-decoration: none; font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .lv-back:hover { color: var(--color-cyan); }
+    @media print {
+      .lesson-sidebar, .lesson-ai-panel, .lv-topbar { display: none !important; }
+      .lesson-main { padding: 0 !important; }
+      .lesson-doc { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="lv-topbar">
+    <a href="teacher-dashboard.html" class="lv-back">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+    <div style="font-weight:700;color:var(--color-navy)">Lesson Viewer</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Print</button>
+      <button class="btn btn-primary btn-sm" onclick="downloadLessonPDF()"><i class="fas fa-download"></i> PDF</button>
+      <button class="btn btn-ghost btn-sm" onclick="toggleAIPanel()" style="color:var(--color-cyan)"><i class="fas fa-magic"></i> AI Tools</button>
+    </div>
+  </header>
+
+  <div class="lesson-layout">
+
+    <!-- Sidebar Navigation -->
+    <aside class="lesson-sidebar" id="lesson-sidebar">
+      <!-- Populated by JS -->
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lesson-main">
+      <article class="lesson-doc" id="lesson-doc">
+        <!-- Populated by JS -->
+      </article>
+    </main>
+
+    <!-- AI Tools Panel -->
+    <aside class="lesson-ai-panel" id="ai-panel">
+      <div class="ai-panel-header">
+        <div class="ai-panel-title">
+          <i class="fas fa-magic"></i> AI Teaching Assistant
+        </div>
+        <button class="btn-icon btn-ghost" onclick="toggleAIPanel()" style="color:white;width:32px;height:32px">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="ai-tool-grid">
+        <button class="ai-tool-btn" onclick="runAITool('iep')">
+          <i class="fas fa-user-graduate"></i> IEP Differentiation
+        </button>
+        <button class="ai-tool-btn" onclick="runAITool('ell')">
+          <i class="fas fa-language"></i> ELL Strategies
+        </button>
+        <button class="ai-tool-btn" onclick="runAITool('gifted')">
+          <i class="fas fa-star"></i> Gifted Extensions
+        </button>
+        <button class="ai-tool-btn" onclick="runAITool('discussion')">
+          <i class="fas fa-comments"></i> Discussion Prompts
+        </button>
+        <button class="ai-tool-btn" onclick="runAITool('assessment')">
+          <i class="fas fa-clipboard-check"></i> Assessment Tools
+        </button>
+        <button class="ai-tool-btn" onclick="runAITool('pbl')">
+          <i class="fas fa-project-diagram"></i> Project-Based Extensions
+        </button>
+      </div>
+
+      <div class="ai-output" id="ai-output" style="display:none">
+        <div class="ai-output-header">
+          <strong style="font-size:0.85rem;color:var(--color-navy)" id="ai-output-title">Generated Content</strong>
+          <button class="btn btn-ghost btn-sm" onclick="downloadAIContent()">
+            <i class="fas fa-download"></i>
+          </button>
+        </div>
+        <div class="ai-output-content" id="ai-output-content"></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/standards-data.js"></script>
+  <script src="js/ai-handler.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Auth check
+    if (sessionStorage.getItem('teacher_logged_in') !== 'true') {
+      window.location.href = 'teacher-login.html';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    let currentYear = params.get('year') || 'year1';
+    let currentUnitNum = params.get('unit') || curriculum[currentYear].units[0].unitNumber;
+    let currentUnit = curriculum[currentYear].units.find(u => u.unitNumber === currentUnitNum);
+
+    function renderSidebar() {
+      const sb = document.getElementById('lesson-sidebar');
+      sb.innerHTML = ['year1','year2','year3'].map(yk => {
+        const y = curriculum[yk];
+        return `
+          <div class="lesson-nav-unit">
+            <div class="lesson-nav-unit-header" onclick="toggleSection('${yk}-units')">
+              <i class="fas fa-graduation-cap" style="color:var(--color-cyan);font-size:0.75rem"></i>
+              ${y.label} · ${y.gradeLevel}
+              <i class="fas fa-chevron-down"></i>
+            </div>
+            <div id="${yk}-units" style="display:${yk === currentYear ? 'block' : 'none'}">
+              ${y.units.map(u => `
+                <a href="lesson-viewer.html?year=${yk}&unit=${u.unitNumber}" class="lesson-nav-item ${u.unitNumber === currentUnitNum && yk === currentYear ? 'active' : ''}">
+                  <span style="font-weight:700">U${u.unitNumber}</span>
+                  <span style="flex:1">${u.unitName}</span>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSection(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function renderLesson() {
+      const u = currentUnit;
+      document.getElementById('lesson-doc').innerHTML = `
+        <header class="lesson-doc-header">
+          <div class="lesson-doc-unit">${curriculum[currentYear].label} · Unit ${u.unitNumber}</div>
+          <h1 class="lesson-doc-title">${u.unitName}</h1>
+          <div class="lesson-doc-meta">
+            <div class="lesson-doc-meta-item"><i class="fas fa-clock" style="color:var(--color-cyan)"></i> ${u.duration}</div>
+            <div class="lesson-doc-meta-item"><i class="fas fa-graduation-cap" style="color:var(--color-cyan)"></i> ${curriculum[currentYear].gradeLevel}</div>
+            <div class="lesson-doc-meta-item"><i class="fas fa-medal" style="color:var(--color-cyan)"></i> ${u.credits} credits</div>
+            <div class="lesson-doc-meta-item"><i class="fas fa-link" style="color:var(--color-cyan)"></i> ${u.prerequisites}</div>
+          </div>
+        </header>
+
+        <section class="lesson-section">
+          <h3 class="lesson-section-title">Unit Description</h3>
+          <p style="color:var(--color-text-mid);line-height:1.8;font-size:0.95rem">${u.description}</p>
+        </section>
+
+        <section class="lesson-section">
+          <h3 class="lesson-section-title">Learning Objectives</h3>
+          <ul class="lesson-objectives">
+            ${u.learningObjectives.map(o => `<li>${o}</li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="lesson-section">
+          <h3 class="lesson-section-title">Essential Questions</h3>
+          <ul class="essential-questions">
+            ${u.essentialQuestions.map(q => `<li>${q}</li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="lesson-section">
+          <h3 class="lesson-section-title">Key Vocabulary</h3>
+          <div class="vocab-grid">
+            ${u.keyVocabulary.map(v => `
+              <div class="vocab-item">
+                <div class="vocab-term">${v.term}</div>
+                <div class="vocab-def">${v.definition}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="lesson-section">
+          <h3 class="lesson-section-title">Instructional Activities</h3>
+          <ul class="lesson-activities">
+            ${u.instructionalActivities.map(a => `<li>${a}</li>`).join('')}
+          </ul>
+        </section>
+
+        <section class="lesson-section" style="background:var(--color-bg);border-radius:var(--radius-md);padding:24px;border-left:3px solid var(--color-cyan)">
+          <h3 class="lesson-section-title" style="margin-bottom:12px">Certification & Career Connection</h3>
+          <p style="font-size:0.9rem;color:var(--color-text-mid);margin-bottom:12px"><strong>Target Certification:</strong> ${u.certificationTarget}</p>
+          <p style="font-size:0.9rem;color:var(--color-text-mid)"><strong>Related Careers:</strong> ${u.careerConnections.join(' · ')}</p>
+        </section>
+      `;
+    }
+
+    function toggleAIPanel() {
+      document.getElementById('ai-panel').classList.toggle('collapsed');
+    }
+
+    let lastAIContent = '';
+
+    async function runAITool(toolType) {
+      const output = document.getElementById('ai-output');
+      const title = document.getElementById('ai-output-title');
+      const content = document.getElementById('ai-output-content');
+      output.style.display = 'block';
+
+      const titles = { iep: 'IEP Differentiation Strategies', ell: 'ELL Strategies', gifted: 'Gifted Extensions', discussion: 'Discussion Prompts', assessment: 'Assessment Tools', pbl: 'Project-Based Extensions' };
+      title.textContent = titles[toolType];
+      content.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div><p style="text-align:center;font-size:0.8rem;margin-top:12px;color:var(--color-text-light)">Generating with AI...</p>';
+
+      try {
+        let prompt;
+        if (['iep','ell','gifted'].includes(toolType)) {
+          prompt = generateDifferentiationPrompt(currentUnit, toolType.toUpperCase());
+        } else if (toolType === 'discussion') {
+          prompt = generateDiscussionPromptsPrompt(currentUnit);
+        } else if (toolType === 'assessment') {
+          prompt = generateAssessmentPrompt(currentUnit);
+        } else {
+          prompt = `Create a project-based learning extension for the manufacturing unit "${currentUnit.unitName}". Include project title, objectives, deliverables, timeline, assessment rubric, and connection to industry.`;
+        }
+        const result = await callAI(prompt);
+        lastAIContent = result.content;
+        content.innerHTML = markdownToHTML(result.content);
+      } catch (e) {
+        content.innerHTML = `<div class="alert alert-warning">${e.message}</div>`;
+      }
+    }
+
+    function downloadAIContent() {
+      if (!lastAIContent) return;
+      const blob = new Blob([lastAIContent], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${currentUnit.unitName}_AI_Content.txt`;
+      a.click();
+    }
+
+    function downloadLessonPDF() {
+      PDFGenerator.generateLessonPlan(currentUnit, curriculum[currentYear].label);
+    }
+
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>

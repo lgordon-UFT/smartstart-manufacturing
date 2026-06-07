@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Hub | Smart Start Manufacturing</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav scrolled">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+          <div class="nav-logo-placeholder">WEF</div>
+          <div class="nav-logo-divider"></div>
+          <div class="nav-site-name">Smart Start <span>Manufacturing</span></div>
+          <div class="nav-logo-divider"></div>
+          <div class="nav-logo-placeholder">AFT</div>
+        </a>
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="#topic-selector" class="nav-link">Pick a Topic</a>
+        <a href="#career-quiz" class="nav-link">Career Match</a>
+        <a href="#progress" class="nav-link">My Progress</a>
+      </div>
+      <div class="nav-ctas">
+        <a href="teacher-login.html" class="btn btn-secondary btn-sm">
+          <i class="fas fa-chalkboard-teacher"></i> Teacher Portal
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="student-hero">
+    <div class="student-hero-grid"></div>
+    <div class="student-hero-geo"></div>
+    <div class="container">
+      <div class="student-hero-content">
+        <div class="student-hero-badge">
+          <i class="fas fa-bolt"></i> Free · No Login Required
+        </div>
+        <h1 class="student-hero-title">
+          Your manufacturing<br>
+          <span>future starts here.</span>
+        </h1>
+        <p class="student-hero-desc">
+          Pick any topic. Get an instant study guide, practice quiz, glossary, video resources,
+          and real career connections — all generated just for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topic Selector -->
+  <section class="topic-selector-section" id="topic-selector">
+    <div class="container">
+      <div class="topic-selector-wrap">
+
+        <!-- Step indicators -->
+        <div class="selector-step-indicator">
+          <div class="step-with-label">
+            <div class="step-dot active" id="step-1">1</div>
+            <div class="step-label">Year</div>
+          </div>
+          <div class="step-connector" id="conn-1"></div>
+          <div class="step-with-label">
+            <div class="step-dot" id="step-2">2</div>
+            <div class="step-label">Unit</div>
+          </div>
+          <div class="step-connector" id="conn-2"></div>
+          <div class="step-with-label">
+            <div class="step-dot" id="step-3">3</div>
+            <div class="step-label">Topic</div>
+          </div>
+        </div>
+
+        <!-- Tier 1: Year -->
+        <div class="tier-1">
+          <div class="tier-title">Step 1 — Pick your year</div>
+          <div class="year-pills" id="year-pills">
+            <div class="year-pill" data-year="year1">Year 1 · Grade 10</div>
+            <div class="year-pill" data-year="year2">Year 2 · Grade 11</div>
+            <div class="year-pill" data-year="year3">Year 3 · Grade 12</div>
+          </div>
+        </div>
+
+        <!-- Tier 2: Unit -->
+        <div class="tier-2 tier-selector" id="tier-2">
+          <div class="tier-title" style="text-align:center;margin-bottom:16px">Step 2 — Choose a unit</div>
+          <div class="unit-grid" id="unit-grid"></div>
+        </div>
+
+        <!-- Tier 3: Topic -->
+        <div class="tier-3 tier-selector" id="tier-3">
+          <div class="tier-title" style="text-align:center;margin-bottom:16px">Step 3 — Pick a topic</div>
+          <div class="topic-list" id="topic-list"></div>
+        </div>
+
+        <!-- Generate button -->
+        <div class="generate-area" id="generate-area">
+          <button class="btn-generate-big" onclick="goToResources()">
+            <i class="fas fa-sparkles"></i> Generate My Resources
+          </button>
+          <p class="generate-note">Powered by AI · Tailored to your topic · Free for students</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Progress -->
+  <section class="section bg-white" id="progress">
+    <div class="container">
+      <div style="max-width:800px;margin:0 auto">
+        <div class="text-center" style="margin-bottom:32px">
+          <div class="label-tag">Your Journey</div>
+          <hr class="wef-divider-sm" style="margin: 12px auto 16px">
+          <h2 class="section-title">Track your progress</h2>
+        </div>
+
+        <div class="student-progress-bar">
+          <div class="progress-row">
+            <span class="progress-label"><i class="fas fa-flag-checkered" style="color:var(--color-cyan);margin-right:8px"></i> Topics Explored</span>
+            <span class="progress-count"><strong data-progress-count="topics">0</strong> / 30</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" data-progress="topics" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:24px">
+          <div class="card" style="text-align:center;padding:20px">
+            <div style="font-size:2rem;font-weight:800;color:var(--color-cyan)" data-progress-count="topics">0</div>
+            <div style="font-size:0.85rem;color:var(--color-text-light)">Topics</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px">
+            <div style="font-size:2rem;font-weight:800;color:var(--color-cyan)" data-progress-count="xp">0</div>
+            <div style="font-size:0.85rem;color:var(--color-text-light)">XP Points</div>
+          </div>
+          <div class="card" style="text-align:center;padding:20px">
+            <div style="font-size:2rem;font-weight:800;color:var(--color-cyan)"><i class="fas fa-medal"></i></div>
+            <div style="font-size:0.85rem;color:var(--color-text-light)">Badges Earned</div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:24px">
+          <div style="font-weight:700;margin-bottom:16px;color:var(--color-navy)">
+            <i class="fas fa-trophy" style="color:var(--color-warning);margin-right:8px"></i> Achievement Badges
+          </div>
+          <div class="badges-row" id="badges-container"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Match Quiz -->
+  <section class="section bg-light geo-bg" id="career-quiz">
+    <div class="container">
+      <div class="text-center reveal" style="margin-bottom:48px">
+        <div class="label-tag">Discover Your Path</div>
+        <hr class="wef-divider-sm" style="margin: 12px auto 16px">
+        <h2 class="section-title">Career Match Quiz</h2>
+        <p class="section-subtitle" style="margin: 16px auto 0">
+          Answer 10 quick questions and discover the manufacturing careers that match
+          your interests, strengths, and personality.
+        </p>
+      </div>
+      <div id="career-quiz-container"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div class="nav-logo-placeholder">WEF</div>
+            <div style="color:rgba(255,255,255,0.3)">×</div>
+            <div class="nav-logo-placeholder">AFT</div>
+          </div>
+          <p>Free educational resources for the next generation of manufacturers.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="#topic-selector" class="footer-link">Pick a Topic</a>
+            <a href="#career-quiz" class="footer-link">Career Match</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">For Teachers</div>
+          <div class="footer-links">
+            <a href="teacher-login.html" class="footer-link">Teacher Portal</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Partners</div>
+          <div class="footer-links">
+            <a href="#" class="footer-link">WEF Smart Start</a>
+            <a href="#" class="footer-link">AFT</a>
+            <a href="#" class="footer-link">MSSC</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Smart Start Manufacturing</div>
+        <div>WEF + AFT Initiative</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/progress-tracker.js"></script>
+  <script src="js/career-quiz.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let selectedYear = null;
+    let selectedUnit = null;
+    let selectedTopic = null;
+
+    // Year selection
+    document.querySelectorAll('.year-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.year-pill').forEach(p => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        selectedYear = pill.dataset.year;
+        selectedUnit = null;
+        selectedTopic = null;
+
+        document.getElementById('step-1').classList.add('completed');
+        document.getElementById('step-2').classList.add('active');
+        document.getElementById('conn-1').classList.add('active');
+
+        renderUnits(selectedYear);
+        document.getElementById('tier-2').classList.add('visible');
+        document.getElementById('tier-3').classList.remove('visible');
+        document.getElementById('generate-area').classList.remove('visible');
+      });
+    });
+
+    function renderUnits(yearKey) {
+      const grid = document.getElementById('unit-grid');
+      const units = curriculum[yearKey].units;
+      grid.innerHTML = units.map(u => `
+        <button class="unit-btn" data-unit="${u.unitNumber}">
+          <span class="unit-btn-num">Unit ${u.unitNumber}</span>
+          ${u.unitName}
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.unit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          grid.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedUnit = btn.dataset.unit;
+          selectedTopic = null;
+
+          document.getElementById('step-2').classList.add('completed');
+          document.getElementById('step-3').classList.add('active');
+          document.getElementById('conn-2').classList.add('active');
+
+          renderTopics(selectedYear, selectedUnit);
+          document.getElementById('tier-3').classList.add('visible');
+          document.getElementById('generate-area').classList.remove('visible');
+          // Scroll smoothly to tier 3
+          setTimeout(() => document.getElementById('tier-3').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+        });
+      });
+    }
+
+    function renderTopics(yearKey, unitNum) {
+      const list = document.getElementById('topic-list');
+      const unit = curriculum[yearKey].units.find(u => u.unitNumber === unitNum);
+      list.innerHTML = unit.instructionalActivities.map((a, i) => `
+        <button class="topic-btn" data-topic="${i}">
+          <i class="fas fa-bookmark"></i>
+          <span>${a}</span>
+        </button>
+      `).join('');
+
+      list.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          list.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedTopic = btn.dataset.topic;
+
+          document.getElementById('step-3').classList.add('completed');
+          document.getElementById('generate-area').classList.add('visible');
+          setTimeout(() => document.getElementById('generate-area').scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+        });
+      });
+    }
+
+    function goToResources() {
+      if (!selectedYear || !selectedUnit) return;
+      const params = new URLSearchParams({
+        year: selectedYear,
+        unit: selectedUnit,
+        topic: selectedTopic || '0'
+      });
+
+      // Track topic exploration
+      const unit = curriculum[selectedYear].units.find(u => u.unitNumber === selectedUnit);
+      ProgressTracker.trackTopic(selectedYear, selectedUnit, unit.unitName);
+
+      window.location.href = `resource-display.html?${params.toString()}`;
+    }
+
+    // Initialize career quiz
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('career-quiz-container');
+      if (container) CareerQuiz.init(container);
+
+      // Update progress UI
+      ProgressTracker.updateUI();
+    });
+  </script>
+</body>
+</html>

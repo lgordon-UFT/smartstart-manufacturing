@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Dashboard | Smart Start Manufacturing</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <div class="teacher-layout">
+
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+      <div class="teacher-sidebar-header">
+        <div class="teacher-sidebar-brand">
+          <div class="sidebar-logo"><i class="fas fa-industry"></i></div>
+          <div>
+            <div class="sidebar-site-name">Smart Start <span>Manufacturing</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="teacher-user-info">
+        <div class="user-avatar" id="user-avatar">MR</div>
+        <div class="user-details">
+          <div class="user-name" id="user-name">Ms. Rodriguez</div>
+          <div class="user-role">Manufacturing Teacher</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <a href="teacher-dashboard.html" class="sidebar-nav-item active">
+          <i class="fas fa-home"></i> Dashboard
+        </a>
+        <a href="lesson-viewer.html" class="sidebar-nav-item">
+          <i class="fas fa-book-open"></i> Curriculum Library
+          <span class="sidebar-nav-badge">16</span>
+        </a>
+        <a href="#" class="sidebar-nav-item">
+          <i class="fas fa-magic"></i> AI Teaching Assistant
+        </a>
+        <a href="#" class="sidebar-nav-item" onclick="showCrosswalk(event)">
+          <i class="fas fa-flag-checkered"></i> Standards Crosswalk
+        </a>
+
+        <div class="sidebar-section-label">Curriculum</div>
+        <a href="lesson-viewer.html?year=year1" class="sidebar-nav-item">
+          <i class="fas fa-circle" style="font-size:6px"></i> Year 1 · Grade 10
+        </a>
+        <a href="lesson-viewer.html?year=year2" class="sidebar-nav-item">
+          <i class="fas fa-circle" style="font-size:6px"></i> Year 2 · Grade 11
+        </a>
+        <a href="lesson-viewer.html?year=year3" class="sidebar-nav-item">
+          <i class="fas fa-circle" style="font-size:6px"></i> Year 3 · Grade 12
+        </a>
+
+        <div class="sidebar-section-label">Resources</div>
+        <a href="#" class="sidebar-nav-item">
+          <i class="fas fa-history"></i> Generation History
+        </a>
+        <a href="#" class="sidebar-nav-item">
+          <i class="fas fa-download"></i> Downloads
+        </a>
+      </nav>
+
+      <div class="teacher-sidebar-footer">
+        <button class="btn btn-secondary btn-sm" style="width:100%" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="teacher-main">
+      <header class="teacher-topbar">
+        <div class="topbar-title">
+          Welcome back, <span id="welcome-name">Teacher</span> 👋
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost btn-sm">
+            <i class="fas fa-bell"></i>
+          </button>
+          <a href="lesson-viewer.html" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Open Curriculum
+          </a>
+        </div>
+      </header>
+
+      <div class="teacher-content">
+
+        <!-- Stats -->
+        <div class="dash-stats">
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon card-icon-cyan"><i class="fas fa-book-open"></i></div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-value">16</div>
+              <div class="dash-stat-label">Total Units</div>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon card-icon-blue"><i class="fas fa-graduation-cap"></i></div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-value">3</div>
+              <div class="dash-stat-label">Year Pathways</div>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon card-icon-green"><i class="fas fa-magic"></i></div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-value">12</div>
+              <div class="dash-stat-label">AI Tools Available</div>
+            </div>
+          </div>
+          <div class="dash-stat-card">
+            <div class="dash-stat-icon card-icon-amber"><i class="fas fa-flag-checkered"></i></div>
+            <div class="dash-stat-info">
+              <div class="dash-stat-value">51</div>
+              <div class="dash-stat-label">State Standards</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Curriculum Year Cards -->
+        <div style="margin-bottom: 32px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h3 style="font-size:1.25rem;font-weight:700;color:var(--color-navy)">Curriculum Pathway</h3>
+            <a href="lesson-viewer.html" style="font-size:0.85rem;color:var(--color-cyan);font-weight:600;text-decoration:none">View Full Library →</a>
+          </div>
+          <div class="year-cards">
+
+            <div class="year-card">
+              <div class="year-card-header">
+                <div>
+                  <div class="year-title">Year 1</div>
+                  <div class="year-subtitle">Grade 10 · Foundation Year</div>
+                </div>
+                <div class="year-badge">6 Units</div>
+              </div>
+              <div class="year-card-body">
+                <ul class="year-units-list">
+                  <li class="unit-list-item" onclick="goToUnit('year1','1')"><i class="fas fa-circle"></i> Safety & OSHA-10</li>
+                  <li class="unit-list-item" onclick="goToUnit('year1','2')"><i class="fas fa-circle"></i> Quality & Measurement</li>
+                  <li class="unit-list-item" onclick="goToUnit('year1','3')"><i class="fas fa-circle"></i> CAD & Design Thinking</li>
+                  <li class="unit-list-item" onclick="goToUnit('year1','4')"><i class="fas fa-circle"></i> 3D Printing</li>
+                  <li class="unit-list-item" onclick="goToUnit('year1','5')"><i class="fas fa-circle"></i> CNC Programming</li>
+                  <li class="unit-list-item" onclick="goToUnit('year1','6')"><i class="fas fa-circle"></i> CNC Production</li>
+                </ul>
+                <a href="lesson-viewer.html?year=year1" class="btn btn-outline btn-sm" style="width:100%">
+                  Open Year 1 <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="year-card">
+              <div class="year-card-header grade-11">
+                <div>
+                  <div class="year-title">Year 2</div>
+                  <div class="year-subtitle">Grade 11 · Intermediate</div>
+                </div>
+                <div class="year-badge">5 Units</div>
+              </div>
+              <div class="year-card-body">
+                <ul class="year-units-list">
+                  <li class="unit-list-item" onclick="goToUnit('year2','7')"><i class="fas fa-circle"></i> Intermediate CAD & Assemblies</li>
+                  <li class="unit-list-item" onclick="goToUnit('year2','8')"><i class="fas fa-circle"></i> Materials & Quality Systems</li>
+                  <li class="unit-list-item" onclick="goToUnit('year2','9')"><i class="fas fa-circle"></i> Digital Twins & Simulation</li>
+                  <li class="unit-list-item" onclick="goToUnit('year2','10')"><i class="fas fa-circle"></i> Robotics & Automation</li>
+                  <li class="unit-list-item" onclick="goToUnit('year2','11')"><i class="fas fa-circle"></i> Community Capstone</li>
+                </ul>
+                <a href="lesson-viewer.html?year=year2" class="btn btn-outline btn-sm" style="width:100%">
+                  Open Year 2 <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="year-card">
+              <div class="year-card-header grade-12">
+                <div>
+                  <div class="year-title">Year 3</div>
+                  <div class="year-subtitle">Grade 12 · Advanced</div>
+                </div>
+                <div class="year-badge">5 Units</div>
+              </div>
+              <div class="year-card-body">
+                <ul class="year-units-list">
+                  <li class="unit-list-item" onclick="goToUnit('year3','12')"><i class="fas fa-circle"></i> Advanced Digital Twins</li>
+                  <li class="unit-list-item" onclick="goToUnit('year3','13')"><i class="fas fa-circle"></i> Advanced Robotics & AI</li>
+                  <li class="unit-list-item" onclick="goToUnit('year3','14')"><i class="fas fa-circle"></i> Employer Challenge</li>
+                  <li class="unit-list-item" onclick="goToUnit('year3','15')"><i class="fas fa-circle"></i> Entrepreneurship</li>
+                  <li class="unit-list-item" onclick="goToUnit('year3','16')"><i class="fas fa-circle"></i> Portfolio & CPT Cert</li>
+                </ul>
+                <a href="lesson-viewer.html?year=year3" class="btn btn-outline btn-sm" style="width:100%">
+                  Open Year 3 <i class="fas fa-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Standards Crosswalk Tool -->
+        <div class="crosswalk-tool" id="crosswalk-tool">
+          <div style="padding: 24px 32px;border-bottom:1px solid var(--color-border)">
+            <h3 style="font-size:1.1rem;font-weight:700;color:var(--color-navy);margin-bottom:6px">
+              <i class="fas fa-flag-checkered" style="color:var(--color-cyan);margin-right:8px"></i>
+              Standards Crosswalk Tool
+            </h3>
+            <p style="font-size:0.9rem;color:var(--color-text-light)">Generate alignment tables between curriculum lessons and your state's CTE, MSSC, NIMS, AWS, OSHA, or Common Core standards.</p>
+          </div>
+
+          <div class="crosswalk-controls">
+            <div class="form-group" style="margin:0">
+              <label class="form-label">State</label>
+              <select class="form-select" id="cw-state">
+                <option value="">Select state...</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label class="form-label">Standards Framework</label>
+              <select class="form-select" id="cw-framework">
+                <option value="CTE">CTE Standards</option>
+                <option value="MSSC">MSSC (Manufacturing Skill Standards Council)</option>
+                <option value="NIMS">NIMS (National Institute for Metalworking Skills)</option>
+                <option value="AWS">AWS (American Welding Society)</option>
+                <option value="OSHA">OSHA Safety Standards</option>
+                <option value="CommonCore">Common Core Math/ELA</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="generateCrosswalk()">
+              <i class="fas fa-search"></i> Generate
+            </button>
+          </div>
+
+          <div id="cw-results" style="padding:24px 32px"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div style="margin-top:32px">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--color-navy);margin-bottom:16px">Recent Activity</h3>
+          <div class="card">
+            <div style="padding:24px 32px">
+              <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--color-border)">
+                <div class="card-icon card-icon-cyan" style="width:36px;height:36px;font-size:0.9rem"><i class="fas fa-magic"></i></div>
+                <div style="flex:1">
+                  <div style="font-weight:600;font-size:0.9rem">Generated IEP differentiation strategies</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-light)">Unit 1: Safety & OSHA-10 · 2 hours ago</div>
+                </div>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--color-border)">
+                <div class="card-icon card-icon-blue" style="width:36px;height:36px;font-size:0.9rem"><i class="fas fa-flag-checkered"></i></div>
+                <div style="flex:1">
+                  <div style="font-weight:600;font-size:0.9rem">Texas CTE Standards crosswalk generated</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-light)">Year 1 · Yesterday</div>
+                </div>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;padding:12px 0">
+                <div class="card-icon card-icon-green" style="width:36px;height:36px;font-size:0.9rem"><i class="fas fa-download"></i></div>
+                <div style="flex:1">
+                  <div style="font-weight:600;font-size:0.9rem">Downloaded Unit 5 lesson plan PDF</div>
+                  <div style="font-size:0.8rem;color:var(--color-text-light)">CNC Basics · 3 days ago</div>
+                </div>
+                <button class="btn btn-ghost btn-sm">View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/standards-data.js"></script>
+  <script src="js/ai-handler.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Auth check
+    if (sessionStorage.getItem('teacher_logged_in') !== 'true') {
+      window.location.href = 'teacher-login.html';
+    }
+
+    // Personalize
+    const name = sessionStorage.getItem('teacher_name') || 'Teacher';
+    document.getElementById('user-name').textContent = name;
+    document.getElementById('welcome-name').textContent = name.split(' ').pop();
+    document.getElementById('user-avatar').textContent = name.split(' ').map(s => s[0]).join('').slice(0,2).toUpperCase();
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = 'index.html';
+    }
+
+    function goToUnit(year, unit) {
+      window.location.href = `lesson-viewer.html?year=${year}&unit=${unit}`;
+    }
+
+    // Populate state dropdown
+    const stateSelect = document.getElementById('cw-state');
+    Object.keys(standardsFrameworks.CTE.states).forEach(state => {
+      const opt = document.createElement('option');
+      opt.value = state; opt.textContent = state;
+      stateSelect.appendChild(opt);
+    });
+
+    function showCrosswalk(e) {
+      e?.preventDefault();
+      document.getElementById('crosswalk-tool').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    async function generateCrosswalk() {
+      const state = document.getElementById('cw-state').value;
+      const fw = document.getElementById('cw-framework').value;
+      if (!state) { alert('Please select a state.'); return; }
+
+      const results = document.getElementById('cw-results');
+      results.innerHTML = `<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Generating ${state} crosswalk for ${fw}...</p></div>`;
+
+      // Build sample crosswalk for all units
+      const allUnits = [...curriculum.year1.units, ...curriculum.year2.units, ...curriculum.year3.units];
+      const stdCode = standardsFrameworks.CTE.states[state]?.code || 'STD';
+
+      setTimeout(() => {
+        results.innerHTML = `
+          <div class="alert alert-warning" style="margin-bottom:16px">
+            <i class="fas fa-info-circle"></i>
+            <span><strong>Verify before use:</strong> AI-generated alignments require verification against current ${state} DOE publications and ${fw} official standards documents.</span>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px">
+            <button class="btn btn-outline btn-sm" onclick="exportCrosswalkPDF()"><i class="fas fa-file-pdf"></i> Export PDF</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCrosswalkCSV()"><i class="fas fa-file-csv"></i> Export CSV</button>
+          </div>
+          <div class="crosswalk-table-wrap">
+            <table class="crosswalk-table">
+              <thead>
+                <tr>
+                  <th>Unit</th>
+                  <th>Standard Code</th>
+                  <th>Description</th>
+                  <th>Alignment</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${allUnits.map((u, i) => `
+                  <tr>
+                    <td><strong>Unit ${u.unitNumber}</strong><br><span style="font-size:0.8rem;color:var(--color-text-light)">${u.unitName}</span></td>
+                    <td><code>${stdCode}-${u.unitNumber}.${(i % 3) + 1}</code></td>
+                    <td>${u.learningObjectives[0]}</td>
+                    <td><span class="alignment-${i % 3 === 0 ? 'full' : i % 3 === 1 ? 'partial' : 'supp'}">${i % 3 === 0 ? 'FULL' : i % 3 === 1 ? 'PARTIAL' : 'SUPPLEMENTAL'}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }, 1200);
+    }
+
+    function exportCrosswalkPDF() { showToast && showToast('PDF export ready - integrate jsPDF for full export.', 'info'); alert('PDF export — connect jsPDF for full functionality.'); }
+    function exportCrosswalkCSV() {
+      const rows = [['Unit', 'Standard', 'Description', 'Alignment']];
+      document.querySelectorAll('#cw-results tbody tr').forEach(tr => {
+        const cells = Array.from(tr.querySelectorAll('td')).map(td => `"${td.innerText.replace(/"/g, '""').replace(/\n/g, ' - ')}"`);
+        rows.push(cells);
+      });
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Crosswalk_${document.getElementById('cw-state').value}_${document.getElementById('cw-framework').value}.csv`;
+      a.click();
+    }
+  </script>
+</body>
+</html>

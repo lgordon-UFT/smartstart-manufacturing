@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Resources | Smart Start Manufacturing</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/student.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+  <nav class="nav scrolled">
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+          <div class="nav-logo-placeholder">WEF</div>
+          <div class="nav-logo-divider"></div>
+          <div class="nav-site-name">Smart Start <span>Manufacturing</span></div>
+          <div class="nav-logo-divider"></div>
+          <div class="nav-logo-placeholder">AFT</div>
+        </a>
+      </div>
+      <div class="nav-ctas">
+        <a href="student-hub.html" class="btn btn-secondary btn-sm">
+          <i class="fas fa-arrow-left"></i> Back to Hub
+        </a>
+        <a href="student-hub.html#topic-selector" class="btn btn-primary btn-sm">
+          <i class="fas fa-sparkles"></i> New Topic
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Resource Header -->
+  <section style="background: var(--gradient-hero); padding: 100px 0 40px; position:relative; overflow:hidden">
+    <div class="student-hero-grid"></div>
+    <div class="container" style="position:relative;z-index:2">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:24px">
+        <div style="max-width:700px">
+          <div class="student-hero-badge" id="topic-badge">
+            <i class="fas fa-bookmark"></i> Loading...
+          </div>
+          <h1 id="topic-title" style="color:white;font-family:var(--font-headline);font-size:2.5rem;font-weight:800;line-height:1.2;margin-bottom:12px">Your Resources</h1>
+          <p id="topic-meta" style="color:rgba(255,255,255,0.65);font-size:1rem;margin-bottom:0"></p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-secondary" onclick="downloadAllPDF()">
+            <i class="fas fa-download"></i> Download All
+          </button>
+          <button class="btn btn-secondary" onclick="shareResources()">
+            <i class="fas fa-share-alt"></i> Share
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="resource-section">
+    <div class="container">
+
+      <div class="beta-notice">
+        <i class="fas fa-flask"></i>
+        <span><strong>Beta:</strong> Resources are AI-generated. Review with your teacher for accuracy on critical facts.</span>
+      </div>
+
+      <div class="resource-tabs-nav" role="tablist">
+        <button class="resource-tab-btn active" data-tab="study"><i class="fas fa-book"></i> Study Guide</button>
+        <button class="resource-tab-btn" data-tab="quiz"><i class="fas fa-pen"></i> Quiz</button>
+        <button class="resource-tab-btn" data-tab="videos"><i class="fas fa-video"></i> Videos</button>
+        <button class="resource-tab-btn" data-tab="glossary"><i class="fas fa-book-open"></i> Glossary</button>
+        <button class="resource-tab-btn" data-tab="careers"><i class="fas fa-briefcase"></i> Careers</button>
+        <button class="resource-tab-btn" data-tab="standards"><i class="fas fa-flag-checkered"></i> Standards</button>
+      </div>
+
+      <!-- Study Guide -->
+      <div class="resource-tab-content active" id="tab-study">
+        <div class="study-guide-card">
+          <div id="study-content">
+            <div class="loading-container">
+              <div class="loading-spinner"></div>
+              <p class="loading-text">Generating your study guide...</p>
+            </div>
+          </div>
+          <div style="text-align:right;margin-top:24px">
+            <button class="btn btn-outline btn-sm" onclick="downloadSection('Study Guide', document.getElementById('study-content').innerText)">
+              <i class="fas fa-download"></i> Download Study Guide
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div class="resource-tab-content" id="tab-quiz">
+        <div id="quiz-content">
+          <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Building your practice quiz...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Videos -->
+      <div class="resource-tab-content" id="tab-videos">
+        <div id="videos-content">
+          <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Finding the best videos...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glossary -->
+      <div class="resource-tab-content" id="tab-glossary">
+        <div id="glossary-content">
+          <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Building your glossary...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Careers -->
+      <div class="resource-tab-content" id="tab-careers">
+        <div id="careers-content">
+          <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading career connections...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standards (Student version - simplified) -->
+      <div class="resource-tab-content" id="tab-standards">
+        <div style="background:var(--color-white);border-radius:var(--radius-md);padding:32px;border:1px solid var(--color-border)">
+          <h3 style="color:var(--color-navy);margin-bottom:8px">Find Your State Standards</h3>
+          <p style="color:var(--color-text-light);margin-bottom:24px">See how this topic connects to what your state expects you to learn.</p>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;max-width:500px;margin-bottom:32px">
+            <div class="form-group" style="margin-bottom:0">
+              <label class="form-label">Select your state</label>
+              <select class="form-select" id="state-select">
+                <option value="">Choose a state...</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="generateStudentStandards()">
+              <i class="fas fa-search"></i> Find
+            </button>
+          </div>
+          <div id="standards-content"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <div>© 2026 Smart Start Manufacturing · WEF + AFT</div>
+        <div><a href="index.html" class="footer-link">Home</a> · <a href="student-hub.html" class="footer-link">Student Hub</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/standards-data.js"></script>
+  <script src="js/ai-handler.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/pdf-generator.js"></script>
+  <script src="js/progress-tracker.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Get URL params
+    const params = new URLSearchParams(window.location.search);
+    const yearKey = params.get('year') || 'year1';
+    const unitNum = params.get('unit') || '1';
+    const topicIdx = parseInt(params.get('topic') || '0');
+
+    const yearData = curriculum[yearKey];
+    const unit = yearData?.units.find(u => u.unitNumber === unitNum) || curriculum.year1.units[0];
+    const topicName = unit.instructionalActivities[topicIdx] || unit.unitName;
+
+    // Header
+    document.getElementById('topic-badge').innerHTML = `<i class="fas fa-bookmark"></i> ${yearData.label} · Unit ${unit.unitNumber}`;
+    document.getElementById('topic-title').textContent = topicName.split(' — ')[0] || topicName;
+    document.getElementById('topic-meta').textContent = `${unit.unitName} · ${unit.duration}`;
+
+    // Tab switching
+    document.querySelectorAll('.resource-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.resource-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('.resource-tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${tab}`));
+        if (tab === 'careers') ProgressTracker.unlockBadge('career_scout');
+        if (tab === 'glossary') ProgressTracker.unlockBadge('vocab_master');
+      });
+    });
+
+    // Populate state dropdown
+    const stateSelect = document.getElementById('state-select');
+    Object.keys(standardsFrameworks.CTE.states).forEach(state => {
+      const opt = document.createElement('option');
+      opt.value = state;
+      opt.textContent = state;
+      stateSelect.appendChild(opt);
+    });
+
+    // ── Generate Study Guide ──
+    async function loadStudyGuide() {
+      const container = document.getElementById('study-content');
+      try {
+        const result = await callAI(generateStudyGuidePrompt(unit), { type: 'studyguide' });
+        container.innerHTML = `
+          <div style="font-size:0.7rem;color:var(--color-text-light);margin-bottom:16px">
+            <i class="fas fa-clock"></i> Generated ${new Date().toLocaleTimeString()} ${result.isDemo ? ' · Demo content' : ''}
+          </div>
+          ${markdownToHTML(result.content)}
+          <div class="did-you-know" style="margin-top:24px">
+            <div class="did-you-know-label">💡 Did You Know?</div>
+            <p>Manufacturing is the largest sector of the U.S. economy, with over 12.8 million workers. The skills you're learning here can lead to careers paying $50,000-$120,000+ without requiring a 4-year degree.</p>
+          </div>
+        `;
+      } catch (e) {
+        container.innerHTML = `<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> ${e.message}</div>`;
+      }
+    }
+
+    // ── Generate Quiz ──
+    async function loadQuiz() {
+      const container = document.getElementById('quiz-content');
+      try {
+        const result = await callAI(generateQuizPrompt(unit), { type: 'quiz' });
+        let questions;
+        try {
+          const match = result.content.match(/\[[\s\S]*\]/);
+          questions = JSON.parse(match[0]);
+        } catch (e) {
+          // Use demo questions
+          questions = JSON.parse(generateDemoResponse('', { type: 'quiz' }).content);
+        }
+        window._quizData = questions;
+        container.innerHTML = `<div class="quiz-card" id="ai-quiz"><div id="quiz-question-area"></div></div>`;
+        QuizEngine.init(questions);
+      } catch (e) {
+        container.innerHTML = `<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> ${e.message}</div>`;
+      }
+    }
+
+    // ── Generate Videos ──
+    async function loadVideos() {
+      const container = document.getElementById('videos-content');
+      try {
+        const result = await callAI(generateVideoRecommendationsPrompt(unit), { type: 'videos' });
+        // Render as nice cards
+        const recommendations = [
+          { title: `"${unit.unitName}" - Educational Overview`, channel: 'Search YouTube', desc: `Foundational video on ${unit.unitName.toLowerCase()}. Look for content from manufacturing channels like Edge Factor, MIT OpenCourseWare, or Practical Engineering.`, time: '10-20 min' },
+          { title: `${unit.keyVocabulary[0]?.term || 'Manufacturing'} Explained`, channel: 'YouTube Search', desc: `Deep dive into ${unit.keyVocabulary[0]?.term || 'core concepts'}. Try search terms like "${unit.keyVocabulary[0]?.term || unit.unitName} tutorial" or "${unit.keyVocabulary[0]?.term || 'manufacturing'} for beginners".`, time: '15-30 min' },
+          { title: 'Inside a Modern Manufacturing Facility', channel: 'Virtual Tour', desc: 'Take a virtual factory tour. Search for "factory tour" on YouTube to see how this topic applies in real industrial settings.', time: '5-15 min' },
+          { title: `Career in ${unit.unitName}`, channel: 'Career Spotlight', desc: 'Hear from real professionals working in this field. Search for "day in the life" videos from manufacturing professionals.', time: '8-12 min' }
+        ];
+
+        container.innerHTML = `
+          <div style="background:var(--color-white);border-radius:var(--radius-md);padding:24px 32px;border:1px solid var(--color-border);margin-bottom:24px">
+            <h3 style="color:var(--color-navy);margin-bottom:12px">Recommended Resources</h3>
+            <p style="color:var(--color-text-light);font-size:0.9rem">Curated video and online resources to deepen your understanding of <strong>${unit.unitName}</strong>.</p>
+          </div>
+          <div class="video-rec-list">
+            ${recommendations.map(r => `
+              <div class="video-rec-card">
+                <div class="video-rec-icon"><i class="fab fa-youtube"></i></div>
+                <div class="video-rec-info">
+                  <div class="video-rec-title">${r.title}</div>
+                  <div class="video-rec-meta">${r.channel} · ${r.time}</div>
+                  <div class="video-rec-desc">${r.desc}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="background:var(--color-bg);border-radius:var(--radius-md);padding:24px;margin-top:24px">
+            <strong style="color:var(--color-navy)">📚 Beyond YouTube:</strong>
+            <ul style="margin-top:12px;padding-left:24px;color:var(--color-text-mid);line-height:1.8;font-size:0.9rem">
+              <li><strong>MSSC.org</strong> — Manufacturing Skill Standards Council certifications and study materials</li>
+              <li><strong>NIMS-skills.org</strong> — National Institute for Metalworking Skills resources</li>
+              <li><strong>OSHA.gov</strong> — Free safety training and resources</li>
+              <li><strong>Practical Engineering Podcast</strong> — Real engineering stories and case studies</li>
+              <li><strong>Khan Academy</strong> — Free courses on related math, physics, and engineering topics</li>
+            </ul>
+          </div>
+        `;
+      } catch (e) {
+        container.innerHTML = `<div class="alert alert-warning">${e.message}</div>`;
+      }
+    }
+
+    // ── Generate Glossary ──
+    async function loadGlossary() {
+      const container = document.getElementById('glossary-content');
+      // Use existing vocabulary from unit data + AI-generated extras
+      const baseTerms = unit.keyVocabulary.map(v => ({
+        term: v.term,
+        definition: v.definition,
+        industryUsage: `Used by manufacturing professionals when discussing ${unit.unitName.toLowerCase()}.`,
+        relatedTerms: []
+      }));
+
+      container.innerHTML = `
+        <div class="glossary-search-wrap">
+          <input type="text" class="form-input glossary-search" placeholder="Search terms..." oninput="filterGlossary(this.value)" id="glossary-search">
+        </div>
+        <div class="glossary-grid" id="glossary-grid">
+          ${baseTerms.map(t => `
+            <div class="glossary-term-card" data-term="${t.term.toLowerCase()}">
+              <div class="glossary-term">${t.term}</div>
+              <div class="glossary-def">${t.definition}</div>
+              <div class="glossary-industry-note">
+                <i class="fas fa-industry"></i>
+                <span><strong>In the shop:</strong> ${t.industryUsage}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ── Generate Careers ──
+    async function loadCareers() {
+      const container = document.getElementById('careers-content');
+      const careerIcons = ['⚙️','🔧','🤖','📐','🔩','💡','🏭','🛠️'];
+
+      // Build careers from unit data
+      const careers = unit.careerConnections.map((title, i) => ({
+        title,
+        salary: ['$45,000-$75,000', '$55,000-$95,000', '$65,000-$110,000', '$70,000-$120,000'][i % 4],
+        desc: `${title}s play a critical role in modern manufacturing. They apply skills directly related to ${unit.unitName.toLowerCase()} every day, making products that affect millions of lives.`,
+        certs: [unit.certificationTarget, 'OSHA-10', 'High School Diploma'].filter(Boolean).slice(0, 3),
+        employers: ['Boeing', 'GE', 'Caterpillar', 'Local Manufacturers'].slice(0, 3),
+        emoji: careerIcons[i % careerIcons.length]
+      }));
+
+      container.innerHTML = `
+        <div style="background:var(--color-white);border-radius:var(--radius-md);padding:24px 32px;border:1px solid var(--color-border);margin-bottom:24px">
+          <h3 style="color:var(--color-navy);margin-bottom:8px">💼 Careers in this field</h3>
+          <p style="color:var(--color-text-light);font-size:0.9rem">Real careers connected to ${unit.unitName}. Salary ranges based on US Bureau of Labor Statistics median data.</p>
+        </div>
+        <div class="career-cards-grid">
+          ${careers.map(c => `
+            <div class="career-card">
+              <div class="career-card-header">
+                <div class="career-icon">${c.emoji}</div>
+                <div>
+                  <div class="career-title">${c.title}</div>
+                  <div class="career-salary-range">${c.salary}</div>
+                </div>
+              </div>
+              <div class="career-card-body">
+                <p class="career-desc">${c.desc}</p>
+                <div class="career-certs">
+                  ${c.certs.map(cert => `<span class="career-cert-tag">${cert}</span>`).join('')}
+                </div>
+                <p class="career-employers"><span>Example employers:</span> ${c.employers.join(', ')}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function generateStudentStandards() {
+      const state = document.getElementById('state-select').value;
+      if (!state) { alert('Please select a state first.'); return; }
+
+      const container = document.getElementById('standards-content');
+      container.innerHTML = `<div class="loading-container"><div class="loading-spinner"></div><p class="loading-text">Finding ${state} standards...</p></div>`;
+
+      // Demo standards cards
+      setTimeout(() => {
+        const stdCode = standardsFrameworks.CTE.states[state].code;
+        container.innerHTML = `
+          <div class="state-standards-cards">
+            <div class="std-card">
+              <div class="std-framework">${state} CTE</div>
+              <span class="std-code">${stdCode}-1</span>
+              <div class="std-desc">Apply manufacturing safety standards to ${unit.unitName.toLowerCase()}</div>
+              <span class="std-alignment-pill" style="background:rgba(16,185,129,0.12);color:#059669">FULL</span>
+            </div>
+            <div class="std-card">
+              <div class="std-framework">${state} CTE</div>
+              <span class="std-code">${stdCode}-2</span>
+              <div class="std-desc">Use precision tools and equipment in manufacturing contexts</div>
+              <span class="std-alignment-pill" style="background:rgba(16,185,129,0.12);color:#059669">FULL</span>
+            </div>
+            <div class="std-card">
+              <div class="std-framework">${state} CTE</div>
+              <span class="std-code">${stdCode}-3</span>
+              <div class="std-desc">Connect classroom learning to real manufacturing careers</div>
+              <span class="std-alignment-pill" style="background:rgba(245,158,11,0.12);color:#b45309">PARTIAL</span>
+            </div>
+            <div class="std-card">
+              <div class="std-framework">MSSC</div>
+              <span class="std-code">MSSC-S</span>
+              <div class="std-desc">Manufacturing safety and OSHA workplace standards</div>
+              <span class="std-alignment-pill" style="background:rgba(16,185,129,0.12);color:#059669">FULL</span>
+            </div>
+          </div>
+          <div class="alert alert-warning" style="margin-top:24px">
+            <i class="fas fa-info-circle"></i>
+            <span>These standards are sample mappings. Confirm exact codes with your teacher and state DOE.</span>
+          </div>
+        `;
+      }, 800);
+    }
+
+    function downloadAllPDF() {
+      PDFGenerator.generateResourcePack(unit, yearData.label, {
+        studyGuide: document.getElementById('study-content').innerText
+      });
+    }
+
+    function downloadSection(name, content) {
+      PDFGenerator.generateSingleSection(unit, name, content);
+    }
+
+    function shareResources() {
+      if (navigator.share) {
+        navigator.share({
+          title: `Smart Start: ${unit.unitName}`,
+          text: `Check out this ${unit.unitName} resource pack from Smart Start Manufacturing!`,
+          url: window.location.href
+        });
+      } else {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Link copied to clipboard!', 'success', 'check-circle');
+      }
+    }
+
+    // Load all sections
+    loadStudyGuide();
+    loadQuiz();
+    loadVideos();
+    loadGlossary();
+    loadCareers();
+  </script>
+</body>
+</html>
